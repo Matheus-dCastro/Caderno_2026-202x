@@ -120,3 +120,7 @@ controle de custo e versonamento de modelos usando a interface do kubernet -> aj
 
 usando terraform: podemos colocar scripit para gerenciar os recursos de nuvem fisico criando assim a infra necessaria e compartilha/dedicada para cada modelo e aplicaçao -> descreve todo o processo de recurso q pretendemos usar 
 
+# Ray-serve VS Kserve:
+
+infra de como o dev interage com o sistema, como ja é a infra de implatação.
+
