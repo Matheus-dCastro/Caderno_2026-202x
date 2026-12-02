@@ -371,3 +371,5 @@ da para aprender o objeto n apenas fazer um clustering diferencial do q o k-men 
 cada linha de uma matriz de ateção no final soma 1 essa matriz faz a relação de contexto 
 -> faz uma relação key-value
 
+**feed-forwards:** é onde esta amarzenado o conhecimento do transformes ele faz a associação como se fosse um key-value (dict) e ativa os neuronios somente os mais relevantes sobre o contexto daquela pergunta +> memoria do transforms ou seja a memoria via pesos de treinamento.
+
