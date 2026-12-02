@@ -118,4 +118,5 @@ controle de custo e versonamento de modelos usando a interface do kubernet -> aj
 
 => gerenciamento dos pesos sessoes e dos modulos q cada modelo por gpu *Ex: podemos baixar os pesos somente uma vez e compartilha-los entre os modelos*
 
-usando terraform: podemos colocar scripit para gerenciar os recursos de nuvem fisico criando assim a infra necessaria e compartilha/dedicada para cada modelo e aplicaçao
+usando terraform: podemos colocar scripit para gerenciar os recursos de nuvem fisico criando assim a infra necessaria e compartilha/dedicada para cada modelo e aplicaçao -> descreve todo o processo de recurso q pretendemos usar 
+
