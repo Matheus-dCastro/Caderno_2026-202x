@@ -373,3 +373,5 @@ cada linha de uma matriz de ateção no final soma 1 essa matriz faz a relação
 
 **feed-forwards:** é onde esta amarzenado o conhecimento do transformes ele faz a associação como se fosse um key-value (dict) e ativa os neuronios somente os mais relevantes sobre o contexto daquela pergunta +> memoria do transforms ou seja a memoria via pesos de treinamento.
 
+# Aula do dia 02/12:
+
