@@ -212,4 +212,37 @@ loops é oq dar autonomia aos agentes
 
 # Projetos Sentinela Clinica 
 
--> 
+-> Especialistas (P2):                                                                                                                                             
+      • Agente de Triagem & Visão: lê a ficha + foto (VLM/OCR), extrai um JSON estruturado (sintomas, CID, medicações, legibilidade) e consulta o RAG do Protocolo de
+      Manchester para definir o risco preliminar.                                                                                                                    
+      • Agente de Histórico & Segurança Clínica: cruza esses dados com o histórico do paciente (via MCP consultar_historico_paciente) e com o RAG de                 
+      Diretrizes/Bulário para gerar alertas de alergias e comorbidades.                                                                                              
+      • Agente de Apoio Clínico, Agenda & Fila: consolida o parecer para o médico, consulta a agenda (via MCP consultar_agenda_medica) e propõe a ordenação da fila e
+      agendamentos.
+
+
+``` flowchart TD
+        H["Humano (Enfermeiro / Médico)"] <-->|"Upload, parecer e aprovação HITL"| UI["Interface Web (Streamlit ou React - P4)"]
+        UI <-->|"HTTP / REST"| API["API FastAPI (P4)"]
+        API -->|"Texto + Imagem"| SEC["Segurança: PII Masking + Guardrail XML (P1)"]
+        SEC -->|"TriagemState mascarado"| SUP["Agente Supervisor (LangGraph - P3)"]
+  
+        SUP <-->|"1. Ficha + Foto"| A1["Agente de Triagem & Visão (P2)"]
+        A1 <-->|"Consulta risco"| RAG1[("RAG: Protocolo de Manchester (P2)")]
+  
+        SUP <-->|"2. Dados extraídos"| A2["Agente de Histórico & Segurança (P2)"]
+        A2 <-->|"consultar_historico_paciente"| MCP["Servidor MCP (P1)"]
+        A2 <-->|"Consulta interações/alergias"| RAG2[("RAG: Diretrizes / Bulário (P2)")]
+  
+        SUP <-->|"3. Risco + Alertas"| A3["Agente de Apoio Clínico, Agenda & Fila (P2)"]
+        A3 <-->|"consultar_agenda_medica"| MCP
+  
+        SUP -->|"Proposta de fila/agenda"| HITL{"Pausa HITL: interrupt() (P3)"}
+        HITL -->|"Exibe parecer e botões na UI"| UI
+        UI -->|"Aprovação / Reordenação"| HITL
+        HITL -->|"Após aprovação: grava no banco"| MCP_W["MCP: reservar_consulta / gerenciar_fila_atendimento (P1)"]
+
+```
+
+
+
