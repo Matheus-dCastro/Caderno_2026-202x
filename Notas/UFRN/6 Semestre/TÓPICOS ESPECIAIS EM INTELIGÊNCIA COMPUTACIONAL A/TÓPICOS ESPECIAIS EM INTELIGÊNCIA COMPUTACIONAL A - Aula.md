@@ -210,5 +210,5 @@ Usar agentes diferentes um para gerar outro para revisar
 loops é oq dar autonomia aos agentes 
 
 
-# Aula do dia 02/12:
+# Projetos Sentinela Clinica 
 
