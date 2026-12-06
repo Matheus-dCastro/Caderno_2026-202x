@@ -257,3 +257,42 @@ D- durabilidade: ele deve subreviver a falhar no sistema
 
 leitura suja, nao repetivel, leitura fantasmas, atualizaçao perdida, write skew
 
+
+# Projeto:
+
+  Ignorando toda a parte de ingestão/ETL de dados externos, o que falta realizar na infraestrutura do Banco e da API é:                                                                                                                   
+  ──────
+  1. Infraestrutura do Banco de Dados
+  
+  • Completar BancoPort e SqliteBancoService (ISS-07, ISS-08, ISS-09, ISS-11):
+      • Implementar os métodos faltantes do catálogo: FN-01, FN-02, FN-03, FN-04 (com lock BEGIN IMMEDIATE para serializar seq_exame), FN-05 (suporte ao filtro apenas_anormais), FN-08 e FN-09, além das listagens de apoio
+      (listar_atendimentos, listar_medicamentos, listar_prescricoes_atendimento).
+      • Tornar FN-07 (prescrever_com_alerta_atomico) uma única transação BEGIN IMMEDIATE no SQLite (e FOR SHARE no Postgres) com timestamp em milissegundos para evitar colisão de PK.
+      • Implementar persistência atômica da Junta (FN-06) gravando sessao_junta → parecer_agente → fundamenta em transação única com ROLLBACK total em caso de falha de R6/R7, mais atualização de validação médica (VALIDADA_MEDICO).    
+      • Atualizar FN-10 em sql/04_funcoes_transacoes.sql (substituir LEAST(24, v_anormais * 2) pela fórmula clínica do SOFA).
+  • Suporte PostgreSQL + Docker (ISS-13):
+      • Criar src/cdss_juntamed/services/postgres_service.py implementando BancoPort com psycopg (pool/conexão, transações explícitas e chamadas às funções PL/pgSQL FN-01..FN-10).
+      • Implementar inicialização idempotente dos scripts sql/01..05 quando o banco estiver vazio.
+      • Habilitar DB_BACKEND=postgres em src/cdss_juntamed/dependencies/container.py lendo DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD do .env.
+      • Criar docker-compose.yml com postgres:16-alpine montando sql/ em /docker-entrypoint-initdb.d/, volume persistente e healthcheck.
+  
+  ──────
+  2. Infraestrutura da API (ISS-12)
+  
+  • Dependências e Servidor:
+      • Adicionar fastapi>=0.115.0 e uvicorn[standard]>=0.32.0 no pyproject.toml e atualizar o uv.lock.
+      • Migrar src/cdss_juntamed/controller/http_api.py de BaseHTTPRequestHandler para FastAPI (mantendo run_api.py na porta 8000 com uvicorn e Swagger UI em /docs).
+  • Schemas Pydantic e Rotas REST:
+      • GET /health
+      • GET /api/unidades, GET /api/corpo-clinico (FN-01)
+      • GET /api/pacientes/{subject_id}/historico (FN-03) 
+      • GET /api/atendimentos, POST /api/atendimentos (FN-02)
+      • GET /api/atendimentos/{hadm_id}/exames-criticos (FN-05), POST /api/atendimentos/{hadm_id}/exames (FN-04) 
+      • POST /api/atendimentos/{hadm_id}/sofa (FN-10)
+      • GET /api/medicamentos, GET /api/atendimentos/{hadm_id}/prescricoes, POST /api/atendimentos/{hadm_id}/prescrever (FN-07)
+      • POST /api/atendimentos/{hadm_id}/junta (FN-06), GET /api/atendimentos/{hadm_id}/juntas, GET /api/juntas/{id_sessao} (FN-08), POST /api/juntas/{id_sessao}/validar 
+      • GET /api/diretrizes (FN-09) 
+  • Tratamento Global de Exceções:
+      • Configurar exception handlers globais no FastAPI mapeando ValidationError → 400, NotFoundError → 404, BusinessRuleError/ConflictError → 409 e falhas externas → 502 (sem devolver 500 para payloads inválidos ou regras de
+      negócio).
+  
