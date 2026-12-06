@@ -280,8 +280,8 @@ leitura suja, nao repetivel, leitura fantasmas, atualizaçao perdida, write skew
   2. Infraestrutura da API (ISS-12)
   
   • Dependências e Servidor:
-      • Adicionar fastapi>=0.115.0 e uvicorn[standard]>=0.32.0 no pyproject.toml e atualizar o uv.lock.
       • Migrar src/cdss_juntamed/controller/http_api.py de BaseHTTPRequestHandler para FastAPI (mantendo run_api.py na porta 8000 com uvicorn e Swagger UI em /docs).
+      
   • Schemas Pydantic e Rotas REST:
       • GET /health
       • GET /api/unidades, GET /api/corpo-clinico (FN-01)
