@@ -428,3 +428,10 @@ Overfitting: Decora os padroes dos dados brutos
 Combina redes neurais e aprendizado por reforço
 
 nesse cenario buscamos minimizar a funçao objetivo
+
+Como o valor de $w$ for fixo no $y$ por um curto periodo de tempo dessa forma precisamos colocar mais uma rede neural onde nesse caso tremos uma rede online onde ela aprende e joga e temos uma rede alvo onde acada x epocas os pesos do treinamento da rede sao passados para rede alvo e depois porem no modelo $DQN$ convencinal a mesma rede neurao assume os dois papeis
+
+se a mesma rede é usado para preve e aplicar esse valo o alvo irá se mexer e o valor ira se subreestimado pela rede 
+
+n precisa esperar o episodio acabar para pode atualizar os valores dos pesos, armazena suas esperiencias em um buffer (conjunto de interaçoes mais relevantes) divide isso em amostra de forma aleatoria para poder realizar o treinamento da rede online assim aumentando a variancia de generalizaçao da rede mais isso n faz com q a consequencia da DQN simples n seja quando usando apenas uma unica rede
+
