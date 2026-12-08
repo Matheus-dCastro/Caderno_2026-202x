@@ -435,3 +435,11 @@ se a mesma rede é usado para preve e aplicar esse valo o alvo irá se mexer e o
 
 n precisa esperar o episodio acabar para pode atualizar os valores dos pesos, armazena suas esperiencias em um buffer (conjunto de interaçoes mais relevantes) divide isso em amostra de forma aleatoria para poder realizar o treinamento da rede online assim aumentando a variancia de generalizaçao da rede mais isso n faz com q a consequencia da DQN simples n seja quando usando apenas uma unica rede
 
+quando usamos DDQN utilizamos a rede principal (online) apenas para selecionar o melhor valor de estado acao
+ja a rede alvo serve somente para estimar o melhor valor da açao selecionada
+
+#### Metodos de gradiente de politica (MC)
+
+no lugar de um metodo tabular usamos aqui um metodo parametrico funcional 
+
+ela resolve a estimativa de maximo de valores em ambientes deterministicos onde tempos inifinitos valores de estado ação => busca sempre a politica otima afinal é um metodo on-policy possui uma convergencia mais suave do q redes off-policy n precisa reutilizar experiencias anteriores para estimar o proximo melhor estagio oq faz a rede aprender mais devagar 
