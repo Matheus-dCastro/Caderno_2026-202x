@@ -296,3 +296,5 @@ leitura suja, nao repetivel, leitura fantasmas, atualizaçao perdida, write skew
       • Configurar exception handlers globais no FastAPI mapeando ValidationError → 400, NotFoundError → 404, BusinessRuleError/ConflictError → 409 e falhas externas → 502 (sem devolver 500 para payloads inválidos ou regras de
       negócio).
   
+# Projeto Apresentação:
+
