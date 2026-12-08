@@ -443,3 +443,7 @@ ja a rede alvo serve somente para estimar o melhor valor da açao selecionada
 no lugar de um metodo tabular usamos aqui um metodo parametrico funcional 
 
 ela resolve a estimativa de maximo de valores em ambientes deterministicos onde tempos inifinitos valores de estado ação => busca sempre a politica otima afinal é um metodo on-policy possui uma convergencia mais suave do q redes off-policy n precisa reutilizar experiencias anteriores para estimar o proximo melhor estagio oq faz a rede aprender mais devagar 
+
+
+### Ator-critico: 
+
