@@ -447,3 +447,4 @@ ela resolve a estimativa de maximo de valores em ambientes deterministicos onde 
 
 ### Ator-critico: 
 
+nessa rede o ator escolhe e executa a ação ja a aparte critica avalia oq o ator fez 
