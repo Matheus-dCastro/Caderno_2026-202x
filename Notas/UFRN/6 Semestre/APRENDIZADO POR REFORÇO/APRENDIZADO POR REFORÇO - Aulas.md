@@ -394,3 +394,37 @@ os valores de cada ação estao zerados e o proprio angente vai atribuindo valor
 • Expected SARSA: Substitui a amostragem de A' pelo valor esperado ponderado ∑_a π(a|S') Q(S', a), reduzindo a variância estocástica. • n-step SARSA: Acumula recompensas reais por n passos antes de aplicar bootstrapping, acelerando o aprendizado com menos episódios. • Aproximação de Função (Linear e Redes): Transição de tabelas discretas para pesos parametrizados q̂(s, a, w). O SARSA linear é estável por ser on-policy, contornando a tríade mortal (deadly triad).
 
 
+
+
+
+
+
+
+
+
+
+
+# Unidade 03:
+
+### Aprendizado por reforço revisão:
+
+*Definição de aprendizado porfundo:* conjunto de algoritmo q extrai padrões de em multiplas camadas de forma prgressiva (caracteristicas de alto nivel)
+
+é possivel trabalhar com os dados brutos sem precisar exec limpeza ou refinamento dos dados
+
+
+quando a ideia de multiplas camadas era usado sem ser em deep tinhamos problemas quando era aplicado o backpropagation: desvanecimento dos gradientes, sobreajuste custo computacional
+
+
+Desvanecimento: os pesos quase n se auteram entre as camada 
+			- Solução usar ReLu oq faz n saturar 
+Overfitting: Decora os padroes dos dados brutos 
+			- Solução medidas para corrigir os pesos -> ex muitos especificos tem menos relevancia 
+
+
+
+*Deep Q-learning:*
+
+Combina redes neurais e aprendizado por reforço
+
+nesse cenario buscamos minimizar a funçao objetivo
