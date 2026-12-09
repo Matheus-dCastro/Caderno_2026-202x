@@ -454,3 +454,5 @@ tem duas variaçoes o QAC e o A2C
 em: 
 	QAC ele funciona como assim porem -> mais lento
 	A2C add uma linha de base oq faz reduzir a variacia da rede sem afetar os valores esperados q a rede produza
+
+
