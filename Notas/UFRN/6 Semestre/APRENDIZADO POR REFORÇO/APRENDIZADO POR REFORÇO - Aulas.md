@@ -447,4 +447,10 @@ ela resolve a estimativa de maximo de valores em ambientes deterministicos onde 
 
 ### Ator-critico: 
 
-nessa rede o ator escolhe e executa a ação ja a aparte critica avalia oq o ator fez 
+nessa rede o ator escolhe e executa a ação ja a aparte critica avalia oq o ator fez ele resolve os problemas do uso do MC do reinfoce 
+
+tem duas variaçoes o QAC e o A2C 
+
+em: 
+	QAC ele funciona como assim porem -> mais lento
+	A2C add uma linha de base oq faz reduzir a variacia da rede sem afetar os valores esperados q a rede produza
